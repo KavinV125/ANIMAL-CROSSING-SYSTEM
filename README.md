@@ -1,6 +1,6 @@
 <!-- IMAGE: Project banner or hero logo featuring Team STROMBREAKERS / ElephantTrack branding, 1200px wide (suggested: assets/banner.png) -->
 <p align="center">
-  <img src="PASTE_IMAGE_LINK_HERE" width="700" alt="ElephantTrack — AI & IoT Human-Elephant Conflict Prevention System Banner">
+  <img src="Screenshot 2025-04-21 073813.png" width="700" alt="ElephantTrack — AI & IoT Human-Elephant Conflict Prevention System Banner">
 </p>
 
 <h1 align="center">ElephantTrack — AI & IoT Human-Elephant Conflict (HEC) Prevention System</h1>
