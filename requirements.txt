@@ -1,0 +1,8 @@
+# Core computer vision & image dependencies
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Raspberry Pi edge-node dependencies (install on Raspberry Pi OS)
+# RPi.GPIO>=0.7.1
+# adafruit-blinka>=8.0.0
+# adafruit-circuitpython-ssd1306>=2.12.0

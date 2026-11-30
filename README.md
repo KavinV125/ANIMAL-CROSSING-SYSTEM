@@ -1,225 +1,265 @@
-<!-- IMAGE: Project banner or hero logo featuring Team STROMBREAKERS / ElephantTrack branding, 1200px wide (suggested: assets/banner.png) -->
 <p align="center">
-  <img src="Screenshot 2025-04-21 073813.png" width="700" alt="ElephantTrack — AI & IoT Human-Elephant Conflict Prevention System Banner">
+  <img src="assets/images/web-app/argus-hero-banner.png" width="760" alt="ARGUS — The All-Seeing Shield for the Wild hero banner">
 </p>
 
-<h1 align="center">ElephantTrack — AI & IoT Human-Elephant Conflict (HEC) Prevention System</h1>
+<h1 align="center">ElephantTrack (ARGUS) — AI &amp; IoT Human–Elephant Conflict Prevention System</h1>
 
 <p align="center">
-  <strong>Real-time elephant movement detection, LoRa mesh alerting, and adaptive deterrence for Chhattisgarh conflict hotspots.</strong>
+  <strong>Real-time elephant detection, LoRa mesh alerting, and adaptive deterrence for wildlife corridors and rural hotspots.</strong>
 </p>
 
 <p align="center">
-  <!-- TODO: Replace placeholder badge URLs with your actual repository badges -->
   <img src="https://img.shields.io/badge/SIH%202025-SIH25167-blue" alt="SIH 2025 Problem Statement SIH25167">
-  <img src="https://img.shields.io/badge/Category-Hardware%20%7C%20Smart%20Automation-orange" alt="Category">
-  <img src="https://img.shields.io/badge/License-TODO-lightgrey" alt="License">
-  <img src="https://img.shields.io/badge/Build-TODO-lightgrey" alt="Build Status">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/OpenCV-YOLOv4-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV YOLOv4">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
 </p>
 
 ---
 
-## 📑 Table of Contents
+## Overview
 
-- [Overview / Problem Statement](#-overview--problem-statement)
-- [Key Features](#-key-features)
-- [Demo / Screenshots](#-demo--screenshots)
-- [Architecture / How It Works](#-architecture--how-it-works)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Installation & Setup](#-installation--setup)
-- [Usage](#-usage)
-- [Results / Evaluation](#-results--evaluation)
-- [Limitations & Future Work](#-limitations--future-work)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Author / Contact / Acknowledgements](#-author--contact--acknowledgements)
+Human–Elephant Conflict (HEC) near forest fringes, agricultural fields, roads, and railway tracks puts both human lives and wild elephants at risk. Existing commercial monitoring systems are often cost-prohibitive (~₹1.5–2 lakh per unit), depend heavily on cellular connectivity that is unavailable in dense forest zones, or trigger false alarms from single-sensor setups.
+
+**ElephantTrack / ARGUS** (built for Smart India Hackathon 2025, Problem Statement `SIH25167`, by **Team STROMBREAKERS**) is an affordable, edge-first AI + IoT platform combining **camera-based YOLOv4 detection**, **PIR/IR and seismic geophone verification**, **LoRa mesh + GSM alerting**, and **web/mobile command interfaces** to deliver timely warnings and non-harmful deterrence.
 
 ---
 
-## 🌍 Overview / Problem Statement
+## Demo & Screenshots
 
-**Problem Statement ID:** `SIH25167` (Smart India Hackathon 2025 — Smart Automation / Hardware)
+### Edge AI Elephant Detection
+<p align="center">
+  <img src="assets/images/demos/elephant-herd-detection.png" width="720" alt="YOLOv4 elephant herd detection showing bounding boxes and 90-93% confidence scores on a rural road">
+  <br>
+  <em>Real-time YOLOv4 detection identifying an elephant herd crossing a road with 90–93% confidence.</em>
+</p>
 
-Human-Elephant Conflict (HEC) in Chhattisgarh causes crop damage, property loss, and risks to both human lives and wild elephants near villages, agricultural fields, roads, and railway tracks.
+### Hardware Prototype
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/images/hardware/benchtop-hardware-setup.jpg" width="100%" alt="Benchtop Raspberry Pi, webcam, LCD display, and laptop presentation setup">
+      <br>
+      <sub><b>Benchtop Edge Node Setup:</b> Raspberry Pi, USB webcam, 16x2 LCD, and live terminal inference.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/images/hardware/lcd-warning-prototype.jpg" width="100%" alt="16x2 LCD wired to Raspberry Pi displaying Animal Detected Warning">
+      <br>
+      <sub><b>Local Alert Output:</b> 16x2 LCD displaying <code>Animal Detected Warning!</code> upon trigger.</sub>
+    </td>
+  </tr>
+</table>
 
-**Current Gap:** Existing monitoring and prevention systems are often too costly (e.g., ~₹1.5–2 lakh per unit for imported solutions like TrailGuard AI), suffer from limited coverage in remote no-network zones, or produce false alarms due to single-sensor reliance.
+### Web Monitoring Dashboard (ARGUS PRO)
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/images/web-app/threat-matrix-overview.png" width="100%" alt="ARGUS PRO Threat Matrix overview with live satellite map and railway intrusion alert">
+      <br>
+      <sub><b>Threat Matrix &amp; Live Map:</b> Real-time railway intrusion and movement alerts.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/images/web-app/sensor-network-dashboard.png" width="100%" alt="ARGUS PRO Sensor Network topology and master device list showing RSSI and battery">
+      <br>
+      <sub><b>Sensor Network Topology:</b> LoRa gateway/node health, RSSI, and power telemetry.</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/images/web-app/anti-poaching-patrol-view.png" width="100%" alt="ARGUS PRO Anti-Poaching tactical map, acoustic signature, and patrol unit tracking">
+      <br>
+      <sub><b>Patrol Command View:</b> Tactical map, acoustic threat matching, and ranger dispatch.</sub>
+    </td>
+  </tr>
+</table>
 
-**Our Solution:** An affordable AI + IoT platform that combines **geophone–camera dual verification** at the edge, **GPS + LoRaWAN elephant collars**, a **LoRa mesh network with GSM backup**, **real-time web and mobile alerting**, and **non-harmful automatic deterrents**. Designed to reduce human-elephant conflict by **40%** at roughly **90% lower cost** than existing imported systems.
+### Mobile App (Elephant Alert)
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="assets/images/mobile-app/alerts-feed.jpeg" width="100%" alt="Elephant Alert mobile app Alerts Feed with Green, Yellow, and Red proximity filters">
+      <br>
+      <sub><b>Alerts Feed:</b> Color-coded proximity alerts.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/images/mobile-app/info-hub.jpeg" width="100%" alt="Elephant Info Hub showing behaviour articles, migration patterns, and safety guidelines">
+      <br>
+      <sub><b>Info Hub:</b> Migration &amp; safety guidelines.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/images/mobile-app/sos-alert.jpeg" width="100%" alt="SOS Alert System screen showing elephant detected within 500m and emergency call button">
+      <br>
+      <sub><b>SOS Alert:</b> 500m proximity warning &amp; emergency call.</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/images/mobile-app/alert-confirmation.jpeg" width="100%" alt="Alert Confirmation screen showing community broadcast delivery stats">
+      <br>
+      <sub><b>Alert Confirmation:</b> Village broadcast &amp; reach stats.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- **Dual-Sensor Edge AI Verification:** Combines seismic geophone signal processing (SVM) and camera-based computer vision (Ultralytics / TensorFlow / OpenCV) on a Raspberry Pi to confirm elephant presence with low latency and fewer false alarms.
-- **LoRa Mesh + GSM Backup:** Ensures reliable alert delivery in remote forest and rural no-network zones.
-- **GPS + LoRaWAN Elephant Collars:** Solar/battery-powered ESP32 collars on leading or problematic male elephants for real-time herd movement tracking and corridor analysis.
-- **Automated Non-Harmful Deterrents:** Triggers chili-smoke, AI-based adaptive repellent sounds, and sirens at geofenced hotspots (villages, railway tracks, crop fields).
-- **Offline & Online Community Alerts:** Dispatches real-time location alerts via SMS, WhatsApp, sirens, and the **Elephant Alert** mobile app.
-- **Centralized Monitoring & Geofencing Dashboard:** Displays active sensors, confirmed movements, AI detection accuracy, activity heatmaps, and migration pattern insights for forest departments and local volunteers.
-- **Solar-Powered & Customizable:** Static nodes are solar-powered and adaptable in deterrent type, alert mode, and deployment density.
+- **Edge Computer Vision:** Custom-trained YOLOv4 (`yolov4-obj`) running locally via OpenCV DNN for low-latency elephant detection.
+- **Multi-Sensor Verification:** Combines camera inference with PIR/IR motion sensors (and seismic geophone/thermal concepts in the full ARGUS architecture) to minimize false positives.
+- **On-Device Feedback & Recording:** Displays alerts on an I2C OLED / LCD screen and records 10-second MP4 clips when motion and elephant presence are confirmed.
+- **Off-Grid Mesh Communication:** Designed for LoRa mesh relay with GSM backup across no-network forest corridors.
+- **Centralized & Community Alerting:** Pairs ranger command dashboards (`ARGUS PRO`) with the `Elephant Alert` mobile interface for local residents.
 
 ---
 
-## 📱 Demo / Screenshots
+## Architecture / How It Works
 
-<!-- IMAGE: Web monitoring dashboard screenshot from Page 3 of the PDF showing Active Sensors, Confirmed Movements, AI Detection Accuracy, and Elephant Activity Heatmap (suggested: assets/dashboard-demo.png) -->
-![Elephant Monitoring Dashboard](PASTE_IMAGE_LINK_HERE)
+<p align="center">
+  <img src="assets/images/diagrams/argus-system-architecture.png" width="760" alt="ARGUS 3-stage architecture: Multi-Modal Sensing, Core Node Sensor Fusion, and Actionable Intel via LoRa Mesh">
+</p>
 
-<!-- IMAGE: Mobile app mockup ("Elephant Alert" Alerts Feed) from Page 2 of the PDF showing color-coded Green/Yellow/Red proximity alerts (suggested: assets/mobile-app-alerts.png) -->
-![Elephant Alert Mobile App](PASTE_IMAGE_LINK_HERE)
-
-<!-- IMAGE: Edge AI detection and geophone signal processing preview from Page 3 of the PDF showing bounding boxes on elephants and processed waveform peaks (suggested: assets/edge-ai-detection.png) -->
-![Edge AI Detection and Geophone Signal](PASTE_IMAGE_LINK_HERE)
-
-<!-- TODO: Add links to live prototype demos (App Prototype, Dashboard Prototype, Hardware Initial Prototype) referenced on Page 3 of the PDF -->
+1. **Multi-Modal Sensing:** Field nodes capture visual frames alongside motion/seismic signals (PIR, IR, geophone, acoustic/thermal).
+2. **Edge Core Node Fusion:** Inference runs locally at the source (`src/edge_rpi_node.py`)—confirming elephant presence before raising an alert, avoiding heavy video uploads and false alarms.
+3. **Actionable Intel & Alerting:** Confirmed events trigger local OLED/LCD warnings, video capture, and LoRa mesh / community alerts to rangers and nearby villages.
 
 ---
 
-## 🏗️ Architecture / How It Works
+## Tech Stack
 
-<!-- IMAGE: Full 7-stage Technical Approach system architecture diagram from Page 3 of the PDF (suggested: assets/architecture.png) -->
-![System Architecture Diagram](PASTE_IMAGE_LINK_HERE)
-
-The system follows a **Detect → Verify → Transmit → Alert → Deter + Track** pipeline:
-
-1. **Field Hardware Layer:**
-   - **Static Nodes** (solar + battery powered) deploy a camera and geophone connected to a Raspberry Pi via an ADS1115 ADC.
-   - **Elephant Collars** (ESP32, GPS, LoRaWAN, GSM, solar + battery) transmit herd GPS coordinates over the mesh.
-2. **Signal Processing & Edge AI Verification:**
-   - Image processing runs locally using Ultralytics, TensorFlow, and OpenCV.
-   - Seismic vibrations from the geophone are digitized via ADS1115 and classified with an SVM model.
-   - Dual verification confirms elephant presence before raising an alert.
-3. **Data Transmission Layer:** Alert messages with GPS location are packaged for transmission over LoRaWAN / GSM.
-4. **LoRa + Mesh Network:** Mesh nodes relay alerts across dense forest and no-network zones with node redundancy.
-5. **Backend Server:** Ingests telemetry and alerts via MQTT and Flask/Django APIs into MongoDB.
-6. **Monitoring Dashboard:** Visualizes real-time alerts, sensor health, geofences, and OpenStreetMap activity heatmaps.
-7. **Community App & Automatic Deterrents:** Sends offline/online alerts (SMS, WhatsApp, mobile app, sirens) and activates chili-smoke or AI-based repellent sounds.
-
----
-
-## 🛠️ Tech Stack
-
-### Hardware
-| Component | Role |
-| :--- | :--- |
-| **Raspberry Pi** | Edge AI compute unit for static field nodes |
-| **ESP32** | Microcontroller for elephant tracking collars |
-| **Camera** | Visual elephant detection (dual verification) |
-| **Geophone + ADS1115** | Ground vibration sensing and 16-bit ADC conversion |
-| **LoRaWAN Module** | Long-range, low-power mesh communication |
-| **GPS & GSM Modules** | Location tracking and cellular backup alerting |
-| **Solar Panel + Battery** | Off-grid power for static nodes and collars |
-
-### Software & ML
 | Layer | Technologies |
 | :--- | :--- |
-| **ML & Computer Vision** | Python, Ultralytics, TensorFlow, OpenCV, SVM, Google Colab |
-| **Data Pipeline** | Flask, MQTT |
-| **Backend & Database** | Django, MongoDB |
-| **Frontend & Mobile** | React.JS, Flutter |
-| **Mapping** | OpenStreetMap |
+| **Edge AI & Vision** | Python, OpenCV (`cv2.dnn_DetectionModel`), YOLOv4 (`yolov4-obj`) |
+| **Edge Hardware** | Raspberry Pi, USB Webcam, PIR &amp; IR Sensors, SSD1306 I2C OLED (`RPi.GPIO`, `adafruit-ssd1306`, `Pillow`) |
+| **System Architecture (Planned / UI Prototypes)** | ESP32 + LoRaWAN + GSM + GPS Collars, MQTT, Django/Flask, MongoDB, React.js, Flutter |
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-<!-- TODO: Update this directory tree to match your actual repository files once code is added -->
 ```text
-.
-├── assets/                  # Diagrams, screenshots, and README images
-├── edge-ai/                 # Raspberry Pi camera + geophone SVM detection scripts
-├── collar-firmware/         # ESP32 GPS + LoRaWAN + GSM collar firmware
-├── backend/                 # Django, Flask, MQTT pipeline, and MongoDB models
-├── frontend/                # React.JS monitoring dashboard (OpenStreetMap)
-├── mobile-app/              # Flutter "Elephant Alert" mobile application
-└── README.md
+ANIMAL-CROSSING-SYSTEM/
+├── .gitattributes                         # Git LFS tracking for *.weights
+├── .gitignore                             # Python, media, and OS ignore rules
+├── CONTRIBUTING.md                        # Contribution workflow and guidelines
+├── LICENSE                                # MIT License
+├── README.md                              # Project documentation
+├── requirements.txt                       # Python dependencies
+├── src/
+│   ├── detector.py                        # Shared YOLOv4 model loader & inference helper
+│   ├── detect_webcam.py                   # Live webcam elephant detection
+│   ├── detect_webcam_fps.py               # Live webcam detection with FPS overlay
+│   └── edge_rpi_node.py                   # Raspberry Pi PIR/IR + OLED + video recording node
+├── models/
+│   ├── coco.names                         # Standard COCO class labels
+│   ├── coco1.names                        # Custom single-class label ("Elephant")
+│   ├── ssd_mobilenet_v3_large_coco_2020_01_14.pbtxt
+│   ├── yolov4-obj.cfg                     # YOLOv4 network configuration
+│   └── yolov4-obj_1000.weights            # Pre-trained YOLOv4 weights (Git LFS)
+├── tests/
+│   └── test_config_and_paths.py           # Smoke tests for model paths, syntax, and inference
+├── docs/
+│   └── sih-2025/                          # SIH 2025 final presentation & proposal PDF
+│       ├── 25167-ele-final.pdf
+│       └── 25167-final.pptx
+└── assets/
+    └── images/                            # Organized visual assets (demos, diagrams, hardware, UI)
+        ├── demos/
+        ├── diagrams/
+        ├── events/
+        ├── hardware/
+        ├── mobile-app/
+        └── web-app/
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## Getting Started
 
-<!-- TODO: Add repository URL, hardware wiring diagrams, and step-by-step installation commands for the Raspberry Pi Edge AI node, ESP32 collar firmware, Django/Flask/MQTT backend, React.JS dashboard, and Flutter app. -->
+### Prerequisites
+- Python 3.10 or higher
+- [Git LFS](https://git-lfs.com/) (required to pull `models/yolov4-obj_1000.weights`)
+- A webcam (for desktop testing) or Raspberry Pi with PIR/IR sensors and SSD1306 OLED (for edge deployment)
+
+### Installation
 
 ```bash
-# TODO: Replace with actual repository clone and setup commands
-git clone <PASTE_REPO_URL_HERE>
+git clone https://github.com/Kavin-V/ANIMAL-CROSSING-SYSTEM.git
+cd ANIMAL-CROSSING-SYSTEM
+git lfs pull
+pip install -r requirements.txt
+```
+
+> **Raspberry Pi Edge Node:** Uncomment and install the Raspberry Pi dependencies in `requirements.txt` (`RPi.GPIO`, `adafruit-blinka`, `adafruit-circuitpython-ssd1306`).
+
+### Usage
+
+Run live webcam detection:
+```bash
+python src/detect_webcam.py
+```
+
+Run live webcam detection with an FPS counter:
+```bash
+python src/detect_webcam_fps.py
+```
+
+Run the Raspberry Pi edge node (on Raspberry Pi hardware with GPIO + I2C OLED connected):
+```bash
+python src/edge_rpi_node.py
+```
+
+Press `q` in the OpenCV window to exit.
+
+---
+
+## Testing
+
+Run the repository smoke tests (verifies model files, script syntax, and YOLOv4 model loading/inference on a test frame):
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ---
 
-## 🚀 Usage
+## Roadmap
 
-<!-- TODO: Add commands to start the MQTT broker, Flask/Django backend, React dashboard, Flutter app, and Edge AI inference service, along with expected outputs. -->
-
----
-
-## 📊 Results / Evaluation
-
-The following metrics and cost comparisons are reported in the project proposal:
-
-### Cost & Performance Comparison
-| Metric | Proposed System | Existing Systems (e.g., TrailGuard AI) |
-| :--- | :--- | :--- |
-| **Cost per Static Node** | ~₹15,000 | ~₹1.5–2 lakh |
-| **Cost per Elephant Collar** | ~₹6,000–8,000 (GPS, LoRa, battery, optional solar) | — |
-| **Overall Cost Reduction** | **~90% lower cost** | Baseline |
-| **HEC Reduction Target** | **40% reduction** in human-elephant conflict | — |
-| **Prototype AI Detection Accuracy** | **96.8%** (shown on dashboard prototype) | — |
-
-### Expected Social & Economic Impact
-- **Zero human casualties** in monitored areas with 24/7 real-time community alerts.
-- **Non-harmful deterrents** preserving elephant welfare.
-- **Reduced expenditure** for forest departments and railways on conflict management and compensation claims.
-- **SDG Alignment:** Supports **SDG 15 (Life on Land)** and **SDG 13 (Climate Action)**.
-
-<!-- IMAGE: Impact & Benefits comparison graphic from Page 5 of the PDF (suggested: assets/impact-benefits.png) -->
-![Impact and Benefits](PASTE_IMAGE_LINK_HERE)
+- [ ] Integrate ESP32 LoRaWAN + GPS collar firmware into the repository
+- [ ] Add MQTT telemetry bridge and backend API services
+- [ ] Connect `ARGUS PRO` React dashboard and `Elephant Alert` Flutter app source code
+- [ ] Field pilot deployment in Chhattisgarh wildlife corridors
 
 ---
 
-## ⚠️ Limitations & Future Work
+## Contributing
 
-### Known Challenges & Mitigation Strategies
-| Challenge | Mitigation Strategy |
-| :--- | :--- |
-| **Dense forest signal attenuation** | LoRa mesh network with node redundancy and GSM backup |
-| **Animal habituation to deterrents** | AI-generated adaptive deterrent sound/smoke patterns |
-| **Local community adoption** | Community engagement, volunteer maintenance, and training programs |
-
-### Future Work
-- Pilot deployment in Chhattisgarh railway and village conflict hotspots.
-- Scaling across **5 states** facing similar human-elephant conflicts.
-- Leveraging collar and node data for **migration pattern insights** and wildlife corridor planning.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ---
 
-## 🤝 Contributing
+## License
 
-<!-- TODO: Add contribution guidelines (e.g., fork, branch naming, PR process, code style) and link to CONTRIBUTING.md -->
-Contributions are welcome! Please open an issue or submit a pull request to discuss proposed changes.
-
----
-
-## 📄 License
-
-<!-- TODO: Specify the project license (e.g., MIT, Apache-2.0) and add a LICENSE file to the repository root -->
-This project's license is currently **TBD**.
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 👥 Author / Contact / Acknowledgements
+## Contact & Acknowledgements
 
-- **Team Name:** STROMBREAKERS
-- **Team ID:** `108617`
-- **Event:** Smart India Hackathon (SIH) 2025 — Problem Statement `SIH25167`
-- **Maintainers / Contact:** <!-- TODO: Add team member names, GitHub handles, and contact email -->
+- **Team:** STROMBREAKERS (Team ID: `108617`) — Smart India Hackathon 2025 (`SIH25167`)
+- **Showcase Event:** IIITDM Kancheepuram — Samgatha × Vashisht '25
 
-### References & Inspiration
-- Tamil Nadu AI-enabled Elephant Collision Prevention System (Madukkarai, Coimbatore District)
-- ElephanTTrackinG — Indigenous GPS tracking system for elephants
-- One Earth, *"WildEyes AI: helping to save wild elephants and prevent human-elephant conflict"* (Oct 24, 2021)
-- World Economic Forum, *"Are these thermal 'selfies' the key to tackling elephant-human conflict?"* (June 2, 2025)
-- Chhattisgarh Elephant-Human Conflict Report (March 2025)
-
+<details>
+<summary>Event Photos &amp; Recognition</summary>
+<br>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/images/events/iiitdm-team-photo.jpg" width="100%" alt="Team STROMBREAKERS at IIITDM Kancheepuram Samgatha x Vashisht 2025">
+      <br>
+      <sub>Team at IIITDM Kancheepuram (Samgatha × Vashisht '25)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/images/events/iiitdm-participation-certificate.png" width="100%" alt="Certificate of Participation awarded to Kavin V at Samgatha x Vashisht 25">
+      <br>
+      <sub>Participation Certificate — Samgatha × Vashisht '25</sub>
+    </td>
+  </tr>
+</table>
+</details>
